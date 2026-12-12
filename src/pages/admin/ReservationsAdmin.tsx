@@ -219,6 +219,22 @@ export default function ReservationsAdmin() {
     void load()
   }
 
+  async function checkIn(r: ReservationRow) {
+    setBusyId(r.id)
+    const { data, error } = await supabase.rpc('staff_check_in', { p_code: r.reference_code })
+    setBusyId(null)
+    if (error) {
+      toast(error.code === 'P0001' ? error.message : 'Could not check in. Please try again.', 'error')
+      return
+    }
+    const outcome = (data as { result: string }).result
+    if (outcome === 'ok') toast(`${r.reference_code} checked in.`)
+    else if (outcome === 'already_checked_in') toast(`${r.reference_code} was already checked in.`, 'info')
+    else if (outcome === 'wrong_date') toast('This reservation is not for today.', 'error')
+    else toast('This reservation cannot be checked in right now.', 'error')
+    void load()
+  }
+
   async function viewProof(r: ReservationRow) {
     if (!r.payment_proof_path) return
     const { data, error } = await supabase.storage.from('payment-proofs').createSignedUrl(r.payment_proof_path, 120)
@@ -336,6 +352,16 @@ export default function ReservationsAdmin() {
                           {busyId === r.id ? 'Working…' : 'Verify'}
                         </button>
                       )}
+                      {r.status === 'confirmed' && r.visit_date === todayInManila() && (
+                        <button
+                          type="button"
+                          onClick={() => void checkIn(r)}
+                          disabled={busyId === r.id}
+                          className="h-[32px] rounded-[3px] border border-[#285444] bg-white px-3 text-[10px] font-bold text-[#285444] hover:bg-[#f0f6f1] disabled:opacity-50"
+                        >
+                          {busyId === r.id ? 'Working…' : 'Check in'}
+                        </button>
+                      )}
                       <button
                         type="button"
                         aria-label={`More actions for ${r.reference_code}`}
@@ -393,6 +419,11 @@ export default function ReservationsAdmin() {
           {menu.reservation.status === 'for_verification' && (
             <button role="menuitem" type="button" disabled={busyId === menu.reservation.id} onClick={() => { void act(menu.reservation, 'confirm'); setMenu(null) }} className="block w-full rounded px-3 py-2 text-left text-[11px] font-semibold text-[#285444] hover:bg-[#f3f6f3] disabled:opacity-50">
               Confirm payment
+            </button>
+          )}
+          {menu.reservation.status === 'confirmed' && menu.reservation.visit_date === todayInManila() && (
+            <button role="menuitem" type="button" disabled={busyId === menu.reservation.id} onClick={() => { void checkIn(menu.reservation); setMenu(null) }} className="block w-full rounded px-3 py-2 text-left text-[11px] font-semibold text-[#285444] hover:bg-[#f3f6f3] disabled:opacity-50">
+              Check in guest
             </button>
           )}
           {menu.reservation.status === 'for_verification' && (

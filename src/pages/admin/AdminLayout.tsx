@@ -1,10 +1,17 @@
 import BrandMark from '../../components/BrandMark'
 import Icon, { type IconName } from '../../components/Icon'
 
-export type AdminTab = 'reservations' | 'cottages' | 'activities'
+export type AdminTab = 'overview' | 'reservations' | 'checkin' | 'cottages' | 'activities'
 
 const groups: { label: string; items: { id: AdminTab; label: string; icon: IconName }[] }[] = [
-  { label: 'Workspace', items: [{ id: 'reservations', label: 'Reservations', icon: 'receipt' }] },
+      {
+    label: 'Workspace',
+    items: [
+      { id: 'overview', label: 'Overview', icon: 'layout' },
+      { id: 'reservations', label: 'Reservations', icon: 'receipt' },
+      { id: 'checkin', label: 'Check-in', icon: 'scan' },
+    ],
+  },
   {
     label: 'Manage',
     items: [
@@ -101,12 +108,6 @@ export default function AdminLayout({
             <Icon name="logout" size={18} />
             <span className="max-[900px]:hidden">Sign out</span>
           </button>
-          <a
-            href="/"
-            className="flex items-center justify-between px-2 pt-3 text-[10px] text-[#9bb1a8] no-underline hover:text-white max-[900px]:hidden"
-          >
-            View customer site <Icon name="arrow" size={15} />
-          </a>
         </div>
       </aside>
 

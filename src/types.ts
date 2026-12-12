@@ -63,6 +63,8 @@ export type TrackedReservation = {
   proof_uploaded: boolean
   rejection_reason: string | null
   activities: { name: string; option: string | null; quantity: number; line_total: number }[]
+  qr_token: string | null
+  checked_in_at: string | null
 }
 export type ReservationRow = {
   id: string
@@ -83,4 +85,38 @@ export type ReservationRow = {
   created_at: string
   reservation_cottages: { quantity: number; line_total: number; cottages: { name: string; option: string | null } | null }[]
   reservation_activities: { quantity: number; line_total: number; activities: { name: string; option: string | null } | null }[]
+}
+export type CheckInResult = {
+  result: 'ok' | 'already_checked_in' | 'not_confirmed' | 'cancelled' | 'wrong_date'
+  status: string
+  reference: string
+  guest_name: string
+  guests_count: number
+  visit_date: string
+  cottages: { name: string; option: string | null; quantity: number }[]
+  activities: { name: string; option: string | null; quantity: number }[]
+  total: number
+  downpayment: number
+  balance: number
+  checked_in_at: string | null
+}
+export type DashboardData = {
+  today: {
+    date: string
+    bookings: number
+    guests: number
+    for_verification: number
+    pending_proof: number
+    confirmed: number
+    checked_in: number
+    cancelled: number
+    expired: number
+    total_value: number
+    downpayments: number
+    balance_due: number
+  }
+  days: { date: string; bookings: number; downpayments: number; no_shows: number }[]
+  occupancy: { cottage_id: string; name: string; option: string | null; units: number; booked: number }[]
+  activities: { name: string; option: string | null; quantity: number }[]
+  attention: { for_verification: number; expiring_soon: number; no_shows_7d: number }
 }

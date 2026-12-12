@@ -4,7 +4,7 @@ const steps = [
   { n: '01', title: 'Choose your cottage', text: 'Pick one or more cottages and optional activities for today.' },
   { n: '02', title: 'Send 30% downpayment', text: 'Upload a clear copy of your payment proof.' },
   { n: '03', title: 'Wait for confirmation', text: 'Our staff will verify your payment and reservation.' },
-  { n: '04', title: 'Show your reference', text: 'Present your reference number when you arrive at the resort.' },
+  { n: '04', title: 'Show your QR code', text: 'Present the QR code from “My booking” when you arrive at the resort.' },
 ]
 
 export default function ProcessSection() {

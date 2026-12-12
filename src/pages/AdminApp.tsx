@@ -7,6 +7,8 @@ import AdminLayout, { type AdminTab } from './admin/AdminLayout'
 import ReservationsAdmin from './admin/ReservationsAdmin'
 import CottagesAdmin from './admin/CottagesAdmin'
 import ActivitiesAdmin from './admin/ActivitiesAdmin'
+import CheckInAdmin from './admin/CheckInAdmin'
+import DashboardAdmin from './admin/DashboardAdmin'
 
 type Access = 'checking' | 'staff' | 'denied'
 
@@ -14,7 +16,7 @@ export default function AdminApp() {
   const [session, setSession] = useState<Session | null>(null)
   const [loading, setLoading] = useState(true)
   const [access, setAccess] = useState<Access>('checking')
-  const [tab, setTab] = useState<AdminTab>('reservations')
+  const [tab, setTab] = useState<AdminTab>('overview')
   const pending = useVerificationCount(access === 'staff')
 
   useEffect(() => {
@@ -75,7 +77,17 @@ export default function AdminApp() {
       onSignOut={() => supabase.auth.signOut()}
       badges={{ reservations: pending }}
     >
-      {tab === 'reservations' ? <ReservationsAdmin /> : tab === 'cottages' ? <CottagesAdmin /> : <ActivitiesAdmin />}
+      {tab === 'overview' ? (
+        <DashboardAdmin onNavigate={setTab} />
+      ) : tab === 'reservations' ? (
+        <ReservationsAdmin />
+      ) : tab === 'checkin' ? (
+        <CheckInAdmin />
+      ) : tab === 'cottages' ? (
+        <CottagesAdmin />
+      ) : (
+        <ActivitiesAdmin />
+      )}
     </AdminLayout>
   )
 }

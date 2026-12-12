@@ -7,6 +7,7 @@ import type { TrackedReservation } from '../types'
 import Icon from './Icon'
 import PaymentStep from './PaymentStep'
 import StatusTimeline from './StatusTimeline'
+import ReservationQr from './ReservationQr'
 
 const MOBILE_RE = /^(09|\+639)\d{9}$/
 
@@ -28,7 +29,7 @@ function statusMessage(r: TrackedReservation, holdTime: string) {
     case 'for_verification':
       return 'We received your payment proof. Our staff will verify it and confirm your reservation.'
     case 'confirmed':
-      return 'Your reservation is confirmed. Please present your reference number when you arrive.'
+      return 'Your reservation is confirmed. Show the QR code below at the gate when you arrive.'
     case 'checked_in':
       return 'You have checked in. Enjoy your day by the river!'
     case 'cancelled':
@@ -155,6 +156,12 @@ export default function TrackModal({ onClose }: { onClose: () => void }) {
                     ? `Please upload a new proof below before ${holdTime}.`
                     : 'The hold on this reservation has expired, so please make a new reservation.'}
                 </p>
+              </div>
+            )}
+
+            {data.status === 'confirmed' && data.qr_token && (
+              <div className="mb-5">
+                <ReservationQr token={data.qr_token} reference={data.reference} />
               </div>
             )}
 
