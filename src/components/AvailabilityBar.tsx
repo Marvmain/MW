@@ -1,8 +1,10 @@
 import { useCallback, useEffect, useState } from 'react'
 import { supabase } from '../lib/supabase'
-import { formatVisitDate, todayInManila } from '../lib/dates'
+import { formatClock, formatVisitDate, todayInManila } from '../lib/dates'
 import type { AvailabilityResult, CottageAvailability } from '../types'
 import Icon from './Icon'
+
+type BookingStatus = { open: boolean; cutoff: string; closed: boolean }
 
 export default function AvailabilityBar({
   onResult,
@@ -14,6 +16,7 @@ export default function AvailabilityBar({
   const [today, setToday] = useState(todayInManila())
   const [error, setError] = useState('')
   const [summary, setSummary] = useState('')
+  const [closed, setClosed] = useState(false)
   const [busy, setBusy] = useState(false)
 
   const check = useCallback(
@@ -23,34 +26,45 @@ export default function AvailabilityBar({
       setError('')
       setSummary('')
       setBusy(true)
-      const { data, error: rpcError } = await supabase.rpc('get_cottage_availability', { p_date: date })
+      const [avail, statusRes] = await Promise.all([
+        supabase.rpc('get_cottage_availability', { p_date: date }),
+        supabase.rpc('get_booking_status'),
+      ])
       setBusy(false)
 
-      if (rpcError) {
+      if (avail.error) {
         onResult(null)
         setError('We could not check availability. Please try again.')
         return
       }
 
-      const rows = (data ?? []) as CottageAvailability[]
-      onResult({ date, rows })
+      const status = statusRes.error ? null : (statusRes.data as BookingStatus)
+      const rows = (avail.data ?? []) as CottageAvailability[]
+      onResult({ date, rows, closed: status?.closed ?? false, closes_at: status && !status.closed ? status.cutoff : null })
+      setClosed(status?.closed ?? false)
+
+      let text: string
       if (rows.length === 0) {
-        setSummary('No cottages are listed yet.')
+        text = 'No cottages are listed yet.'
       } else {
         const free = rows.filter((r) => r.remaining > 0).length
-        setSummary(`Today: ${free} of ${rows.length} cottage ${rows.length === 1 ? 'type is' : 'types are'} available.`)
+        text = `Today: ${free} of ${rows.length} cottage ${rows.length === 1 ? 'type is' : 'types are'} available.`
       }
+      if (status?.closed) text += ' Bookings for today are closed.'
+      else if (status && status.cutoff !== '23:59') text += ` Bookings close at ${formatClock(status.cutoff)}.`
+      setSummary(text)
+
       if (scroll) document.querySelector('#cottages')?.scrollIntoView({ behavior: 'smooth' })
     },
     [onResult],
   )
 
   useEffect(() => {
-    const runCheck = async () => {
-      await check(false)
-    }
+    const timeoutId = window.setTimeout(() => {
+      void check(false)
+    }, 0)
 
-    void runCheck()
+    return () => window.clearTimeout(timeoutId)
   }, [check, refreshSignal])
 
   return (
@@ -73,7 +87,10 @@ export default function AvailabilityBar({
         </button>
       </div>
       {(error || summary) && (
-        <p role="status" className={`mx-auto mt-3 max-w-[760px] text-[12px] font-semibold ${error ? 'text-[#ae673c]' : 'text-[#2f694d]'}`}>
+        <p
+          role="status"
+          className={`mx-auto mt-3 max-w-[760px] text-[12px] font-semibold ${error ? 'text-[#ae673c]' : closed ? 'text-[#a6672f]' : 'text-[#2f694d]'}`}
+        >
           {error || summary}
         </p>
       )}

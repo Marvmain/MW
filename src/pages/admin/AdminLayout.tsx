@@ -1,14 +1,14 @@
 import BrandMark from '../../components/BrandMark'
 import Icon, { type IconName } from '../../components/Icon'
 
-export type AdminTab = 'overview' | 'reservations' | 'checkin' | 'cottages' | 'activities'
+export type AdminTab = 'overview' | 'reservations' | 'checkin' | 'cottages' | 'activities' | 'settings'
 
-const groups: { label: string; items: { id: AdminTab; label: string; icon: IconName }[] }[] = [
-      {
+const groups: { label: string; items: { id: AdminTab; label: string; short?: string; icon: IconName }[] }[] = [
+  {
     label: 'Workspace',
     items: [
       { id: 'overview', label: 'Overview', icon: 'layout' },
-      { id: 'reservations', label: 'Reservations', icon: 'receipt' },
+      { id: 'reservations', label: 'Reservations', short: 'Bookings', icon: 'receipt' },
       { id: 'checkin', label: 'Check-in', icon: 'scan' },
     ],
   },
@@ -17,10 +17,10 @@ const groups: { label: string; items: { id: AdminTab; label: string; icon: IconN
     items: [
       { id: 'cottages', label: 'Cottages', icon: 'home' },
       { id: 'activities', label: 'Activities', icon: 'bike' },
+      { id: 'settings', label: 'Settings', icon: 'settings' },
     ],
   },
 ]
-
 export default function AdminLayout({
   email,
   tab,
@@ -72,7 +72,7 @@ export default function AdminLayout({
                   >
                     <Icon name={item.icon} size={19} />
                     <span className="hidden min-[901px]:inline">{item.label}</span>
-                    <span className="hidden text-[9px] font-semibold max-[640px]:block">{item.label}</span>
+                    <span className="hidden text-[9px] font-semibold max-[640px]:block">{item.short ?? item.label}</span>
                     {badge > 0 && (
                       <span
                         key={badge}

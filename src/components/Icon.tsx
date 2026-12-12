@@ -1,4 +1,4 @@
-export type IconName = 'bed' | 'scan' | 'bike' | 'leaf' | 'arrow' | 'menu' | 'close' | 'home' | 'calendar' | 'search' | 'check' | 'clock' | 'upload' | 'pin' | 'receipt' | 'logout' | 'layout' | 'users' | 'wallet'
+export type IconName = 'bed' | 'scan' | 'bike' | 'leaf' | 'arrow' | 'menu' | 'close' | 'home' | 'calendar' | 'search' | 'check' | 'clock' | 'upload' | 'pin' | 'receipt' | 'logout' | 'layout' | 'users' | 'wallet' | 'settings'
 
 const paths: Record<IconName, React.ReactNode> = {
   bed: <path d="M2 20v-8M22 20v-5a3 3 0 0 0-3-3H2v8M6 12V7h6a3 3 0 0 1 3 3v2M2 17h20" />,
@@ -84,6 +84,14 @@ const paths: Record<IconName, React.ReactNode> = {
     <>
       <path d="M20 7V5a2 2 0 0 0-2-2H5a3 3 0 0 0 0 6h15v12H5a3 3 0 0 1-3-3V6" />
       <path d="M16 13h2" />
+    </>
+  ),
+  settings: (
+    <>
+      <path d="M4 6h7M17 6h3M4 12h3M13 12h7M4 18h9M19 18h1" />
+      <circle cx="14" cy="6" r="2.5" />
+      <circle cx="10" cy="12" r="2.5" />
+      <circle cx="16" cy="18" r="2.5" />
     </>
   ),
   

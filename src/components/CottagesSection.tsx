@@ -82,6 +82,7 @@ export default function CottagesSection({
         {items.map((c, i) => {
           const url = imageUrl(c.image_path)
           const slot = byId.get(c.id)
+          const closed = !!availability?.closed
           const full = slot ? slot.remaining <= 0 : false
           return (
             <Reveal key={c.id} delay={(i % 4) * 90} className="h-full">
@@ -134,9 +135,9 @@ export default function CottagesSection({
                       <Icon name="calendar" size={15} /> {c.price_note}
                     </div>
                   )}
-                  {full ? (
+                  {full || closed ? (
                     <p className={`pt-[18px] text-xs font-bold text-[#8a958f] ${c.price_note ? '' : 'mt-[18px] border-t border-[#eeeae2]'}`}>
-                      Fully booked today
+                      {full ? 'Fully booked today' : 'Bookings closed for today'}
                     </p>
                   ) : (
                     <button

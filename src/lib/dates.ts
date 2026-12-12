@@ -17,3 +17,7 @@ export function formatVisitDate(iso: string): string {
     day: 'numeric',
   })
 }
+export function formatClock(hhmm: string): string {
+  const [h, m] = hhmm.split(':').map(Number)
+  return new Date(2000, 0, 1, h, m).toLocaleTimeString('en-PH', { hour: 'numeric', minute: '2-digit' })
+}

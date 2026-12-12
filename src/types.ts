@@ -30,6 +30,8 @@ export type CottageAvailability = {
 export type AvailabilityResult = {
   date: string
   rows: CottageAvailability[]
+  closed?: boolean
+  closes_at?: string | null
 }
 export type ReservationResult = {
   reservation_id: string
@@ -119,4 +121,9 @@ export type DashboardData = {
   occupancy: { cottage_id: string; name: string; option: string | null; units: number; booked: number }[]
   activities: { name: string; option: string | null; quantity: number }[]
   attention: { for_verification: number; expiring_soon: number; no_shows_7d: number }
+}
+export type ResortSettings = {
+  bookings_open: boolean
+  booking_cutoff: string
+  hold_minutes: number
 }

@@ -9,6 +9,7 @@ import CottagesAdmin from './admin/CottagesAdmin'
 import ActivitiesAdmin from './admin/ActivitiesAdmin'
 import CheckInAdmin from './admin/CheckInAdmin'
 import DashboardAdmin from './admin/DashboardAdmin'
+import SettingsAdmin from './admin/SettingsAdmin'
 
 type Access = 'checking' | 'staff' | 'denied'
 
@@ -85,8 +86,10 @@ export default function AdminApp() {
         <CheckInAdmin />
       ) : tab === 'cottages' ? (
         <CottagesAdmin />
-      ) : (
+      ) : tab === 'activities' ? (
         <ActivitiesAdmin />
+      ) : (
+        <SettingsAdmin />
       )}
     </AdminLayout>
   )
