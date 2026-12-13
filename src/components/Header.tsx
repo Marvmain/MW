@@ -3,9 +3,9 @@ import BrandMark from './BrandMark'
 import Icon from './Icon'
 
 const links = [
-  { label: 'Cottages', href: '#cottages', id: 'cottages', icon: 'bed' },
-  { label: 'Activities', href: '#activities', id: 'activities', icon: 'bike' },
-  { label: 'Our Place', href: '#visit', id: 'visit', icon: 'leaf' },
+  { label: 'Cottages', href: '#cottages', id: 'cottages' },
+  { label: 'Activities', href: '#activities', id: 'activities' },
+  { label: 'Our Place', href: '#visit', id: 'visit' },
 ] as const
 
 // Page sections from top to bottom, used to know which menu link is current
@@ -50,74 +50,87 @@ export default function Header({ onTrack }: { onTrack: () => void }) {
     return () => window.removeEventListener('keydown', onKey)
   }, [open])
 
-  const linkClass = (active: boolean) =>
-    `relative inline-flex items-center gap-[7px] border-0 bg-transparent text-[13px] font-semibold no-underline after:absolute after:-bottom-1.5 after:left-0 after:h-px after:w-full after:origin-left after:bg-[#789068] after:transition-transform after:duration-300 hover:text-forest hover:after:scale-x-100 ${
-      active ? 'text-forest after:scale-x-100' : 'text-[#50665d] after:scale-x-0'
-    }`
+  // Transparent over the hero photo; solid once the page scrolls or the mobile menu is open
+  const solid = scrolled || open
+
+  const linkClass = (active: boolean) => {
+    const color = solid
+      ? active
+        ? 'text-forest'
+        : 'text-[#50665d] hover:text-forest'
+      : active
+        ? 'text-forest min-[901px]:text-white'
+        : 'text-[#50665d] hover:text-forest min-[901px]:text-white/85 min-[901px]:hover:text-white'
+    const line = solid ? 'after:bg-[#789068]' : 'after:bg-[#789068] min-[901px]:after:bg-white'
+    const scale = active ? 'after:scale-x-100' : 'after:scale-x-0 hover:after:scale-x-100'
+    return `relative inline-flex items-center border-0 bg-transparent text-[13px] font-semibold no-underline transition-colors after:absolute after:-bottom-1.5 after:left-0 after:h-px after:w-full after:origin-left after:transition-transform after:duration-300 ${color} ${line} ${scale}`
+  }
+
+  const ctaClass = `inline-flex min-h-10 items-center justify-center rounded-full px-6 text-[13px] font-bold no-underline transition-colors hover:-translate-y-px ${
+    solid
+      ? 'bg-forest text-white hover:brightness-105'
+      : 'bg-forest text-white min-[901px]:bg-white min-[901px]:text-forest min-[901px]:hover:bg-cream'
+  }`
 
   return (
     <header
-      className={`sticky top-0 z-30 flex items-center justify-between border-b border-[#ded8cc] px-[clamp(24px,5vw,76px)] transition-[height,box-shadow,background-color] duration-300 max-[640px]:px-5 ${
-        scrolled ? 'h-[62px] bg-paper/95 shadow-[0_6px_24px_rgba(31,54,44,.08)] backdrop-blur' : 'h-[74px] bg-paper'
+      className={`fixed inset-x-0 top-0 z-30 border-b transition-[background-color,box-shadow] duration-300 ${
+        solid ? 'border-[#ded8cc] bg-paper/95 shadow-[0_6px_24px_rgba(31,54,44,.08)] backdrop-blur' : 'border-transparent bg-transparent'
       }`}
     >
-      <a href="#top" className="inline-flex items-center gap-2.5 text-forest no-underline">
-        <BrandMark />
-        <span className="flex flex-col leading-none tracking-[.08em]">
-          <strong className="text-sm font-bold">MW DUMAGAT</strong>
-          <small className="mt-1 text-[8px] tracking-[.24em]">RIVER RESORT</small>
-        </span>
-      </a>
-
-      <nav
-        className={`absolute left-0 right-0 top-full flex flex-col items-stretch gap-5 border-b border-[#d8d3ca] bg-paper p-6 transition-[opacity,translate,visibility] duration-200 ${
-          open ? 'visible translate-y-0 opacity-100' : 'invisible -translate-y-2 opacity-0'
-        } min-[901px]:visible min-[901px]:static min-[901px]:translate-y-0 min-[901px]:flex-row min-[901px]:items-center min-[901px]:gap-8 min-[901px]:border-0 min-[901px]:bg-transparent min-[901px]:p-0 min-[901px]:opacity-100`}
+      <div
+        className={`flex items-center justify-between px-9 transition-[height] duration-300 min-[641px]:px-14 ${
+          scrolled ? 'h-[62px]' : 'h-[84px]'
+        }`}
       >
-        {links.map((link) => (
-          <a
-            key={link.href}
-            href={link.href}
-            onClick={() => setOpen(false)}
-            aria-current={current === link.id ? 'true' : undefined}
-            className={linkClass(current === link.id)}
-          >
-            <span className="text-[#789068]">
-              <Icon name={link.icon} size={16} />
-            </span>
-            {link.label}
-          </a>
-        ))}
-        <button
-          type="button"
-          onClick={() => {
-            setOpen(false)
-            onTrack()
-          }}
-          className={linkClass(false)}
-        >
-          <span className="text-[#789068]">
-            <Icon name="search" size={16} />
+        <a href="#top" className={`inline-flex items-center gap-2.5 no-underline transition-colors ${solid ? 'text-forest' : 'text-white'}`}>
+          <BrandMark />
+          <span className="flex flex-col leading-none tracking-[.08em]">
+            <strong className="text-sm font-bold">MW DUMAGAT</strong>
+            <small className="mt-1 text-[8px] tracking-[.24em]">RIVER RESORT</small>
           </span>
-          My booking
-        </button>
-        <a
-          href="#cottages"
-          onClick={() => setOpen(false)}
-          className="inline-flex min-h-11 items-center justify-center gap-[9px] rounded-[3px] bg-forest px-[22px] text-[13px] font-bold text-white no-underline hover:-translate-y-px hover:brightness-105"
-        >
-          Book your visit <Icon name="arrow" size={16} />
         </a>
-      </nav>
 
-      <button
-        onClick={() => setOpen(!open)}
-        aria-label="Toggle menu"
-        aria-expanded={open}
-        className="border-0 bg-transparent text-forest min-[901px]:hidden"
-      >
-        <Icon name={open ? 'close' : 'menu'} />
-      </button>
+        <nav
+          className={`absolute left-0 right-0 top-full flex flex-col items-stretch gap-5 border-b border-[#d8d3ca] bg-paper p-6 transition-[opacity,translate,visibility] duration-200 ${
+            open ? 'visible translate-y-0 opacity-100' : 'invisible -translate-y-2 opacity-0'
+          } min-[901px]:visible min-[901px]:static min-[901px]:translate-y-0 min-[901px]:flex-row min-[901px]:items-center min-[901px]:gap-8 min-[901px]:border-0 min-[901px]:bg-transparent min-[901px]:p-0 min-[901px]:opacity-100`}
+        >
+          {links.map((link) => (
+            <a
+              key={link.href}
+              href={link.href}
+              onClick={() => setOpen(false)}
+              aria-current={current === link.id ? 'true' : undefined}
+              className={linkClass(current === link.id)}
+            >
+              {link.label}
+            </a>
+          ))}
+          <button
+            type="button"
+            onClick={() => {
+              setOpen(false)
+              onTrack()
+            }}
+            className={linkClass(false)}
+          >
+            My booking
+          </button>
+          <a href="#cottages" onClick={() => setOpen(false)} className={ctaClass}>
+            Reserve now
+          </a>
+        </nav>
+
+        <button
+          onClick={() => setOpen(!open)}
+          aria-label="Toggle menu"
+          aria-expanded={open}
+          className={`border-0 bg-transparent min-[901px]:hidden ${solid ? 'text-forest' : 'text-white'}`}
+        >
+          <Icon name={open ? 'close' : 'menu'} />
+        </button>
+      </div>
     </header>
   )
 }
