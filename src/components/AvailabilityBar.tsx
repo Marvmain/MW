@@ -69,7 +69,7 @@ export default function AvailabilityBar({
 
   return (
     <section className="relative z-[3] -mt-[35px] px-[clamp(24px,8vw,124px)] max-[640px]:-mt-7 max-[640px]:px-4">
-      <div className="mx-auto grid max-w-[760px] grid-cols-[1fr_auto] items-end bg-white p-[18px] shadow-[0_12px_36px_rgba(31,54,44,.12)] max-[640px]:grid-cols-1 max-[640px]:p-4">
+      <div className="mx-auto grid max-w-[760px] grid-cols-[1fr_auto] items-end rounded-[14px] border border-[#ebe7dd] bg-white p-[18px] shadow-[0_12px_36px_rgba(31,54,44,.12)] max-[640px]:grid-cols-1 max-[640px]:p-4">
         <div className="border-r border-[#e4e1d9] px-6 max-[640px]:border-0 max-[640px]:border-b max-[640px]:px-1 max-[640px]:py-2.5">
           <span className="mb-[5px] flex items-center gap-2 text-[11px] font-bold text-[#486158]">
             <Icon name="calendar" /> Visit date

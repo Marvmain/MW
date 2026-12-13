@@ -4,6 +4,7 @@ import { formatClock } from '../../lib/dates'
 import { useFeedback } from '../../components/Feedback'
 import type { PaymentMethod, ResortSettings } from '../../types'
 import PaymentMethodForm from './PaymentMethodForm'
+import { imageUrl } from '../../lib/images'
 
 function humanMinutes(total: number) {
   if (!Number.isFinite(total) || total <= 0) return ''
@@ -207,6 +208,13 @@ export default function SettingsAdmin() {
         <ul className="divide-y divide-[#edf0ed]">
           {methods.map((m) => (
             <li key={m.id} className="flex flex-wrap items-center gap-4 px-5 py-4">
+              {m.qr_image_path && imageUrl(m.qr_image_path) && (
+                <img
+                  src={imageUrl(m.qr_image_path)!}
+                  alt={`${m.label} QR`}
+                  className="h-14 w-14 shrink-0 rounded-md border border-[#dfe4df] bg-white object-contain p-1"
+                />
+              )}
               <div className="min-w-[200px] flex-1">
                 <div className="flex items-center gap-2">
                   <strong className="text-[14px] text-[#263f36]">{m.label}</strong>

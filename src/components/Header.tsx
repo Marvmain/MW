@@ -11,7 +11,7 @@ const links = [
 // Page sections from top to bottom, used to know which menu link is current
 const ORDER = ['cottages', 'activities', 'highlights', 'steps', 'visit']
 
-export default function Header({ onTrack }: { onTrack: () => void }) {
+export default function Header({ onTrack, onReserve }: { onTrack: () => void; onReserve: () => void }) {
   const [open, setOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
   const [current, setCurrent] = useState('')
@@ -117,9 +117,16 @@ export default function Header({ onTrack }: { onTrack: () => void }) {
           >
             My booking
           </button>
-          <a href="#cottages" onClick={() => setOpen(false)} className={ctaClass}>
+          <button
+            type="button"
+            onClick={() => {
+              setOpen(false)
+              onReserve()
+            }}
+            className={ctaClass}
+          >
             Reserve now
-          </a>
+          </button>
         </nav>
 
         <button

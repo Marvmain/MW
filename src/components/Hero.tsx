@@ -12,21 +12,16 @@ export default function Hero() {
       >
         <div className="flex w-full flex-wrap items-end justify-between gap-x-10 gap-y-6">
           <h1 className="max-w-[760px] animate-rise-in text-[clamp(40px,6.2vw,84px)] font-bold leading-[1.02] tracking-[-.035em]">
-            Slow down.
+            Tara,pa
             <br />
-            Let the <span className="text-[#cfe0a8]">river</span> lead.
+            Suba <span className="text-[#cfe0a8]">Kita</span>.
           </h1>
 
           <div className="max-w-[330px] animate-rise-in max-[640px]:max-w-full" style={{ animationDelay: '200ms' }}>
             <p className="text-[13px] leading-[1.7] text-white/85 min-[641px]:text-sm">
-              Simple cottages, cool water, and unhurried days surrounded by the natural beauty of Antique.
+             Enjoy refreshing waters, joyful moments, and unforgettable experiences
+              here in Antique..
             </p>
-            <a
-              href="#cottages"
-              className="mt-5 inline-flex min-h-11 items-center justify-center rounded-full bg-white px-6 text-[13px] font-bold text-forest no-underline transition-colors hover:-translate-y-px hover:bg-cream"
-            >
-              Reserve now
-            </a>
           </div>
         </div>
       </div>

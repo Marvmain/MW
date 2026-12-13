@@ -48,6 +48,7 @@ export type PaymentMethod = {
   account_number: string
   is_active: boolean
   sort_order: number
+  qr_image_path: string | null
 }
 export type TrackedReservation = {
   reservation_id: string | null
