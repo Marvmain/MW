@@ -21,3 +21,12 @@ export function formatClock(hhmm: string): string {
   const [h, m] = hhmm.split(':').map(Number)
   return new Date(2000, 0, 1, h, m).toLocaleTimeString('en-PH', { hour: 'numeric', minute: '2-digit' })
 }
+
+export function formatVisitDateShort(iso: string): string {
+  return new Date(iso + 'T00:00:00').toLocaleDateString('en-PH', {
+    weekday: 'short',
+    month: 'short',
+    day: 'numeric',
+    year: 'numeric',
+  })
+}
